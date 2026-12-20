@@ -1,0 +1,7 @@
+Flask
+langchain-core
+langchain-groq
+langgraph
+yfinance
+python-dotenv
+dotenv

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvestAI - Investment Advisor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+    <h1>📈 InvestAI</h1>
+    <p>AI-Powered Personal Investment Advisor</p>
+</header>
+
+<main class="container">
+    <section class="card">
+        <h2>👤 Your Financial Profile</h2>
+        <form id="investmentForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" min="18" max="100"
+                           placeholder="Enter your age" required>
+                </div>
+                <div class="form-group">
+                    <label for="horizon">Investment Horizon (Years)</label>
+                    <input type="number" id="horizon" min="1" max="100"
+                           placeholder="e.g. 25" required>
+                </div>
+                <div class="form-group">
+                    <label for="income">Annual Income</label>
+                    <input type="number" id="income" min="1"
+                           placeholder="e.g. 90000" required>
+                </div>
+                <div class="form-group">
+                    <label for="goal">Investment Goal</label>
+                    <select id="goal" required>
+                        <option value="">Select your goal</option>
+                        <option value="retirement">Retirement</option>
+                        <option value="wealth creation">Wealth Creation</option>
+                        <option value="education">Education</option>
+                        <option value="house purchase">House Purchase</option>
+                        <option value="emergency fund">Emergency Fund</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" id="submitBtn">Generate Investment Plan</button>
+        </form>
+    </section>
+
+    <div id="status" class="status hidden" role="status"></div>
+
+    <section id="results" class="hidden">
+        <div class="card">
+            <h2>📊 Investment Overview</h2>
+            <div class="result-grid">
+                <div class="metric">
+                    <h3>Investor Name</h3>
+                    <p id="resultName">-</p>
+                </div>
+                <div class="metric">
+                    <h3>Risk Profile</h3>
+                    <p id="riskProfile">-</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>💰 Asset Allocation</h2>
+            <div class="allocation-bar" id="allocationBar"></div>
+            <div class="legend" id="allocationLegend"></div>
+            <div class="output-text allocation-output" id="allocationText"></div>
+        </div>
+
+        <div class="card">
+            <h2>🧠 Profile Analysis</h2>
+            <div class="output-text" id="profileSummary"></div>
+        </div>
+
+        <div class="card">
+            <h2>🎯 Recommended ETFs</h2>
+            <div class="output-text" id="etfSuggestions"></div>
+        </div>
+
+        <div class="card">
+            <h2>📈 Latest ETF Prices</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ETF Ticker</th>
+                            <th>Date</th>
+                            <th>Closing Price</th>
+                        </tr>
+                    </thead>
+                    <tbody id="priceTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- <div class="card">
+            <h2>📋 Final Investment Summary</h2>
+            <div class="output-text" id="finalSummary"></div>
+        </div> -->
+    </section>
+</main>
+
+<footer>
+    InvestAI | Powered by Python, Flask, LangGraph and Groq
+    <br>
+    AI-generated investment suggestions are informational and should be independently reviewed before investing.
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
