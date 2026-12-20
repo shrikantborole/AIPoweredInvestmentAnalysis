@@ -106,6 +106,21 @@ if not GROQ_API_KEY:
 
 Use the variable expected by your existing code if it has a different name. Never place the API key in frontend JavaScript, HTML, or a public GitHub repository.
 
+
+### Create the `.env` File
+
+**Note:**
+Inside the project's `src` folder, create a new file named `.env`.
+
+Add the following configuration:
+
+```env
+GROQ_API_KEY=your_groq_api_key_here
+GROQ_MODEL=qwen/qwen3.8-27b
+```
+
+**Note:** Replace `your_groq_api_key_here` with your actual Groq API key.
+
 ## 2. Create and activate a virtual environment
 
 Run these commands from the **InvestAI project root** (the folder containing `README.md` and `requirements.txt`).
